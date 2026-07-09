@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stacks — Library Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Est. today · Circulation &amp; Catalog</p>
+  <h1>The Stacks</h1>
+  <p class="tag">a small ledger for a small library</p>
+</header>
+
+<nav class="drawer" role="tablist" aria-label="Sections">
+  <button role="tab" id="tab-catalog" aria-selected="true" aria-controls="panel-catalog">Catalog</button>
+  <button role="tab" id="tab-members" aria-selected="false" aria-controls="panel-members">Members</button>
+  <button role="tab" id="tab-desk" aria-selected="false" aria-controls="panel-desk">Circulation Desk</button>
+</nav>
+
+<main>
+
+  <!-- CATALOG -->
+  <section class="panel active" id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog">
+    <div class="panel-head">
+      <h2>Catalog</h2>
+      <span class="count" id="catalog-count">0 titles</span>
+    </div>
+    <div class="toolbar">
+      <input type="text" class="search-box" id="book-search" placeholder="Search by title or author…" aria-label="Search catalog">
+      <button class="btn" id="toggle-add-book">+ Add a book</button>
+    </div>
+    <form class="add-form" id="form-add-book">
+      <label>Title
+        <input type="text" id="new-book-title" required>
+      </label>
+      <label>Author
+        <input type="text" id="new-book-author" required>
+      </label>
+      <label>Copies
+        <input type="number" id="new-book-copies" min="1" value="1" required>
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn ghost small" id="cancel-add-book">Cancel</button>
+        <button type="submit" class="btn small">Add to catalog</button>
+      </div>
+    </form>
+    <div class="card-grid" id="book-grid"></div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="panel" id="panel-members" role="tabpanel" aria-labelledby="tab-members">
+    <div class="panel-head">
+      <h2>Members</h2>
+      <span class="count" id="member-count">0 members</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="toggle-add-member">+ Register a member</button>
+    </div>
+    <form class="add-form" id="form-add-member">
+      <label>Name
+        <input type="text" id="new-member-name" required>
+      </label>
+      <label>Email
+        <input type="email" id="new-member-email" required>
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn ghost small" id="cancel-add-member">Cancel</button>
+        <button type="submit" class="btn small">Register</button>
+      </div>
+    </form>
+    <div class="card-grid" id="member-grid"></div>
+  </section>
+
+  <!-- CIRCULATION DESK -->
+  <section class="panel" id="panel-desk" role="tabpanel" aria-labelledby="tab-desk">
+    <div class="panel-head">
+      <h2>Circulation Desk</h2>
+      <span class="count" id="loan-count">0 active loans</span>
+    </div>
+
+    <div class="desk-grid">
+      <form class="desk-form" id="form-issue">
+        <h3>Issue a book</h3>
+        <label for="issue-book">Book</label>
+        <select id="issue-book" required></select>
+        <label for="issue-member">Member</label>
+        <select id="issue-member" required></select>
+        <button type="submit" class="btn">Stamp &amp; issue</button>
+        <div id="issue-result"></div>
+      </form>
+
+      <form class="desk-form" id="form-return">
+        <h3>Return a book</h3>
+        <label for="return-loan">Active loan</label>
+        <select id="return-loan" required></select>
+        <button type="submit" class="btn">Mark returned</button>
+        <div id="return-result"></div>
+      </form>
+    </div>
+
+    <h3 class="section-sub">Active loans</h3>
+    <div class="loan-list" id="loan-list"></div>
+  </section>
+
+</main>
+
+<footer>connected to backend API · The Stacks</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
