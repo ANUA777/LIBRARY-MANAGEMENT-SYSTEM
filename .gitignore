@@ -1,0 +1,22 @@
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# IDE settings
+.vscode/
+
+# Local database
+*.db
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+playwright-report/
+
+# Secrets
+.env
+.env.*
+!.env.example
