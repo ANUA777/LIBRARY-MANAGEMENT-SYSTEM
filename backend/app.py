@@ -191,13 +191,48 @@ def add_member():
 
 @app.route("/api/members/<int:member_id>", methods=["DELETE"])
 def delete_member(member_id):
-    db = get_db()
-    member = db.execute("SELECT * FROM members WHERE id = ?", (member_id,)).fetchone()
-    if not member:
-        return jsonify({"error": "member not found"}), 404
-    db.execute("DELETE FROM members WHERE id = ?", (member_id,))
-    db.commit()
-    return jsonify({"deleted": member_id})
+    """Delete a member only when they have no loan history (active or returned).
+
+    BEGIN IMMEDIATE takes the write lock before any check so a loan cannot be
+    inserted between the history check and the delete.
+    """
+    history_error = "member has loan history and cannot be deleted"
+
+    def _member_has_loans(conn):
+        # Any loan, active or returned.
+        return conn.execute(
+            "SELECT 1 FROM loans WHERE member_id = ? LIMIT 1", (member_id,)
+        ).fetchone() is not None
+
+    db = None
+    try:
+        db = get_db()
+        db.execute("BEGIN IMMEDIATE")
+        member = db.execute("SELECT id FROM members WHERE id = ?", (member_id,)).fetchone()
+        if not member:
+            db.rollback()
+            return jsonify({"error": "member not found"}), 404
+        if _member_has_loans(db):
+            db.rollback()
+            return jsonify({"error": history_error}), 409
+        try:
+            db.execute("DELETE FROM members WHERE id = ?", (member_id,))
+        except sqlite3.IntegrityError:
+            # Backstop: only a genuine loan conflict may be reported as 409.
+            db.rollback()
+            if _member_has_loans(db):
+                return jsonify({"error": history_error}), 409
+            raise
+        db.commit()
+        return jsonify({"deleted": member_id})
+    except sqlite3.Error:
+        app.logger.exception("member deletion failed with a database error")
+        if db is not None:
+            try:
+                db.rollback()
+            except sqlite3.Error:
+                app.logger.exception("rollback after member deletion failure failed")
+        return jsonify({"error": "member could not be deleted due to a database error"}), 500
 
 
 # ---------------------------------------------------------------------
