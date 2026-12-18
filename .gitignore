@@ -20,3 +20,6 @@ playwright-report/
 .env
 .env.*
 !.env.example
+
+# Agentic SDLC runtime state
+.sdlc/

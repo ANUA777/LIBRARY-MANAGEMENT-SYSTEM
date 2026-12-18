@@ -1,0 +1,47 @@
+{
+    "critique":  "optional independent model-specific delegate",
+    "preferences":  {
+                        "orchestrator":  {
+                                             "primary":  "customendpoint/CodeMie/gpt-6.2-sol",
+                                             "fallback":  "customendpoint/CodeMie/claude-router-premium"
+                                         },
+                        "onboarding":  {
+                                           "primary":  "customendpoint/CodeMie/gemini-3.1-pro",
+                                           "fallback":  "customendpoint/CodeMie/claude-sonnet-5-5"
+                                       },
+                        "requirements":  {
+                                             "primary":  "customendpoint/CodeMie/claude-sonnet-5-5",
+                                             "fallback":  "customendpoint/CodeMie/gpt-6-sol"
+                                         },
+                        "architect":  {
+                                          "primary":  "customendpoint/CodeMie/claude-opus-5-5",
+                                          "fallback":  "customendpoint/CodeMie/gpt-6.2-sol"
+                                      },
+                        "design-planner":  {
+                                               "primary":  "customendpoint/CodeMie/gpt-6.2-sol",
+                                               "fallback":  "customendpoint/CodeMie/claude-opus-5-5"
+                                           },
+                        "developer":  {
+                                          "primary":  "customendpoint/CodeMie/claude-sonnet-5-5",
+                                          "fallback":  "customendpoint/CodeMie/gpt-5-1-codex-2025-11-13"
+                                      },
+                        "code-reviewer":  {
+                                              "primary":  "customendpoint/CodeMie/gpt-6.2-sol",
+                                              "fallback":  "customendpoint/CodeMie/claude-opus-5-5"
+                                          },
+                        "qa":  {
+                                   "primary":  "customendpoint/CodeMie/gemini-3.1-pro",
+                                   "fallback":  "customendpoint/CodeMie/gpt-6-sol"
+                               },
+                        "bug-fix":  {
+                                        "primary":  "customendpoint/CodeMie/gpt-5-1-codex-2025-11-13",
+                                        "fallback":  "customendpoint/CodeMie/claude-sonnet-5-5"
+                                    },
+                        "release":  {
+                                        "primary":  "customendpoint/CodeMie/claude-haiku-5-5",
+                                        "fallback":  "customendpoint/CodeMie/gemini-3.5-flash"
+                                    }
+                    },
+    "policy":  "Per-agent model preferences",
+    "fallback":  "Manual fallback until runtime routing is verified"
+}
