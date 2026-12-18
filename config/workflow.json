@@ -1,0 +1,76 @@
+{
+  "stages": [
+    {
+      "agent": "requirements",
+      "artifact": "requirements.md",
+      "sections": [
+        "Objective",
+        "Scope",
+        "Requirements and acceptance criteria",
+        "Constraints and open questions"
+      ]
+    },
+    {
+      "agent": "architect",
+      "artifact": "architecture.md",
+      "sections": [
+        "Solution",
+        "Impacted components",
+        "Contracts and data",
+        "Risks and decisions"
+      ]
+    },
+    {
+      "agent": "design-planner",
+      "artifact": "impl-plan.md",
+      "sections": [
+        "Design review",
+        "Tasks and allowed paths",
+        "Test strategy",
+        "Dependencies and risks"
+      ]
+    },
+    {
+      "agent": "developer",
+      "artifact": "implementation-summary.md",
+      "sections": [
+        "Changes",
+        "Traceability",
+        "Commands and results",
+        "Limitations"
+      ]
+    },
+    {
+      "agent": "code-reviewer",
+      "artifact": "code-review.md",
+      "sections": [
+        "Verdict",
+        "Findings",
+        "Traceability",
+        "Evidence"
+      ]
+    },
+    {
+      "agent": "qa",
+      "artifact": "verification-report.md",
+      "sections": [
+        "Verdict",
+        "Acceptance coverage",
+        "Execution evidence",
+        "Defects"
+      ]
+    },
+    {
+      "agent": "release",
+      "artifact": "release-notes.md",
+      "sections": [
+        "Changes",
+        "Verification",
+        "Documentation sync plan",
+        "Release and PR plan"
+      ]
+    }
+  ],
+  "transient_retries": 2,
+  "defect_iterations": 3
+}

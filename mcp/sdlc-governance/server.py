@@ -1,0 +1,16 @@
+from mcp.server.fastmcp import FastMCP
+from governance import Governance
+mcp=FastMCP('sdlc-governance'); g=Governance()
+@mcp.tool()
+def initialize(story:str)->dict: return g.initialize(story)
+@mcp.tool()
+def status(story:str)->dict: return g.status(story)
+@mcp.tool()
+def start(story:str)->dict: return g.start(story)
+@mcp.tool()
+def register(story:str, extra:list[str]|None=None)->dict: return g.register(story,extra)
+@mcp.tool()
+def failure(story:str,reason:str)->dict: return g.failure(story,reason)
+@mcp.tool()
+def rework(story:str,target:int,reason:str)->dict: return g.rework(story,target,reason)
+if __name__=='__main__': mcp.run(transport='stdio')

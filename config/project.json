@@ -1,0 +1,9 @@
+{
+  "jira_site": "https://anuradha-solapure.atlassian.net",
+  "jira_project": "STK",
+  "confluence_space": "TSPD",
+  "backend": "backend",
+  "frontend": "frontend",
+  "default_branch": "discover",
+  "python": ".venv/Scripts/python.exe"
+}

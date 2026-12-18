@@ -1,0 +1,1 @@
+{"hooks":{"PreToolUse":[{"type":"command","command":".venv/Scripts/python.exe scripts/hooks/pre_tool_use.py"}]}}
